@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Phung Tuan Khanh – Undead Dawn: Last Survivors Game Case Study</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI",Arial,sans-serif;background:#0e120d;color:#e0e4d6;line-height:1.7}
+h1,h2,h3,nav a,th{font-family:Impact,"Arial Narrow",Arial,sans-serif;letter-spacing:1px;text-transform:uppercase}
+header{position:relative;padding:110px 20px 90px;text-align:center;color:#fff;background:linear-gradient(rgba(10,12,8,.55),rgba(10,12,8,.92)),url("https://images.unsplash.com/photo-1511512578047-dfb367046420?w=1600") center/cover,linear-gradient(135deg,#2f4a1c,#0e120d);border-bottom:6px solid #b3261e}
+header h1{font-size:3em;color:#7fc241;text-shadow:0 3px 12px #000}
+header p{font-size:1.15em;margin-top:8px}
+.badge{display:inline-block;margin-top:16px;background:#b3261e;color:#fff;padding:6px 18px;font-weight:700;clip-path:polygon(8% 0,100% 0,92% 100%,0 100%)}
+nav{position:sticky;top:0;background:#171d14;border-bottom:2px solid #b3261e;display:flex;flex-wrap:wrap;justify-content:center;gap:22px;padding:12px;z-index:9}
+nav a{color:#d0d8bc;text-decoration:none}
+nav a:hover{color:#7fc241}
+section{max-width:980px;margin:44px auto;padding:0 20px}
+h2{color:#7fc241;border-left:6px solid #b3261e;padding-left:12px;margin-bottom:16px;font-size:1.7em}
+h3{margin:18px 0 8px;color:#c4d98a;font-size:1.1em}
+p{margin-bottom:8px}
+.card{background:#171d14;border:1px solid #33402a;border-top:3px solid #b3261e;border-radius:4px;padding:22px;margin-bottom:16px}
+.loop{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center}
+.step{background:#24301d;border:1px solid #44582f;padding:12px 16px;border-radius:3px;font-weight:600}
+.arrow{color:#b3261e;font-size:1.4em}
+table{width:100%;border-collapse:collapse;margin-top:10px}
+th,td{border:1px solid #33402a;padding:8px;text-align:center}
+th{background:#24301d;color:#7fc241}
+ul{padding-left:20px}
+li{margin-bottom:6px}
+.tag{display:inline-block;background:#24301d;color:#c4d98a;border:1px solid #44582f;padding:3px 12px;margin:3px;font-size:.9em}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin-top:16px}
+.shot{position:relative;height:170px;border:2px solid #33402a;background:linear-gradient(135deg,#24301d,#0e120d) center/cover;display:flex;align-items:flex-end}
+.shot span{width:100%;background:rgba(0,0,0,.65);color:#7fc241;padding:6px 10px;font-size:.85em;text-transform:uppercase}
+.s1{background-image:url("https://images.unsplash.com/photo-1542751371-adc38448a05e?w=800")}
+.s2{background-image:url("https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=800")}
+.s3{background-image:url("https://images.unsplash.com/photo-1493711662062-fa541adb3fc8?w=800")}
+.stats{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px}
+.stat{flex:1;min-width:140px;background:#24301d;padding:14px;text-align:center;border-bottom:3px solid #b3261e}
+.stat b{display:block;font-size:1.8em;color:#7fc241;font-family:Impact,Arial,sans-serif}
+footer{text-align:center;padding:30px;color:#8a9279;border-top:2px solid #b3261e;background:#080b07}
+</style>
+</head>
+<body>
+<header>
+<h1>Undead Dawn: Last Survivors – Game Design Case Study</h1>
+<p>An original mobile zombie survival shooter I designed, built around a spreading outbreak and short, tense matches</p>
+<p><strong>Phung Tuan Khanh</strong> · Game Case Study</p>
+<span class="badge">Survive Until Dawn</span>
+</header>
+<nav></nav>
+
+<section id="overview">
+<h2>1. Overview</h2>
+<div class="card">
+<p>Undead Dawn: Last Survivors is a game idea I created myself. I love survival shooters and zombie games, and I wanted to design one that keeps the tension of the genre but fits a short break on a phone. This case study explains how the game works, how it earns money, and how I would balance and grow it.</p>
+<p><strong>Genre:</strong> A squad based zombie survival shooter with a shrinking safe area, played in third person view.</p>
+<p><strong>Setting:</strong> A quarantined city overrun by an outbreak. Infected zombies swarm from the edges of the map, and survivors race to reach the last rescue helicopter.</p>
+<p><strong>Business model:</strong> Free to play. Money comes from cosmetic items and a seasonal Survivor Pass. Nothing sold gives a fighting advantage.</p>
+<p><strong>A normal match:</strong> Sixty players in squads of three, plus hordes of zombies. A match lasts about 15 minutes.</p>
+<div><span class="tag">Zombie Survival</span><span class="tag">Mobile</span><span class="tag">Squad Based</span><span class="tag">Live Service</span></div>
+<div class="stats">
+<div class="stat"><b>60</b>Players per match</div>
+<div class="stat"><b>15</b>Minutes per match</div>
+<div class="stat"><b>3</b>Players per squad</div>
+</div>
+<div class="gallery">
+<div class="shot s1"><span>Concept: tactical combat</span></div>
+<div class="shot s2"><span>Concept: squad play</span></div>
+<div class="shot s3"><span>Concept: mobile controls</span></div>
+</div>
+</div>
+</section>
+
+<section id="loop">
+<h2>2. Core Loop</h2>
+<div class="card">
+<h3>Inside a match</h3>
+<div class="loop"><span class="step">Drop in</span><span class="arrow">→</span><span class="step">Scavenge supplies</span><span class="arrow">→</span><span class="step">Outrun the zombie horde</span><span class="arrow">→</span><span class="step">Fight or hide</span><span class="arrow">→</span><span class="step">Reach the helicopter</span></div>
+<h3>Outside a match, day after day</h3>
+<div class="loop"><span class="step">Finish daily contracts</span><span class="arrow">→</span><span class="step">Earn Scrap and Survivor Pass points</span><span class="arrow">→</span><span class="step">Unlock gear and skins</span><span class="arrow">→</span><span class="step">Customize the squad</span><span class="arrow">→</span><span class="step">Play again</span></div>
+<h3>My design choices</h3>
+<ul>
+<li>The outbreak spreads in waves, and the map shows where the next horde will arrive. Players always have a clear goal and can plan their route.</li>
+<li>Gunshots attract zombies, so every fight against another squad carries a risk. Players must decide between a loud fight and a quiet escape.</li>
+<li>Each squad member picks a role before the match: Scout, Medic or Breaker. This gives friends a reason to play together.</li>
+</ul>
+</div>
+</section>
+
+<section id="economy">
+<h2>3. Game Economy</h2>
+<div class="card">
+<p>I designed four currencies. Each one has its own job so the economy stays easy to understand.</p>
+<table>
+<tr><th>Currency</th><th>How you get it</th><th>What you do with it</th><th>Why it exists</th></tr>
+<tr><td>Scrap</td><td>Playing matches and finishing contracts</td><td>Basic crates and name changes</td><td>Rewards players for showing up</td></tr>
+<tr><td>Antidote Vials</td><td>Buying with real money</td><td>Survivor Pass and premium crates</td><td>The main source of revenue</td></tr>
+<tr><td>Ration Coins</td><td>Events and daily login</td><td>Small cosmetic items</td><td>Gives free players something to work toward</td></tr>
+<tr><td>Blueprint Shards</td><td>Duplicate items from crates</td><td>Trade for a specific item</td><td>Softens the pain of bad luck</td></tr>
+</table>
+<h3>My design choices</h3>
+<ul>
+<li>No pay to win. Everything sold is cosmetic, so spending money never changes who wins a fight.</li>
+<li>The Survivor Pass is priced low and gives many rewards, so a free player can make a first purchase without worry.</li>
+<li>Crates show their drop rates clearly and have a guaranteed reward after a fixed number of openings. This protects players and avoids regulation problems.</li>
+</ul>
+</div>
+</section>
+
+<section id="balance">
+<h2>4. Weapon Balance</h2>
+<div class="card">
+<p>I designed four starting weapons and compared how much damage they deal. These are my own planned numbers for the first test version.</p>
+<table>
+<tr><th>Weapon</th><th>Damage per bullet</th><th>Fire rate (rounds per minute)</th><th>Estimated damage per second</th><th>Recoil</th><th>Noise level</th></tr>
+<tr><td>Viper Rifle</td><td>38</td><td>720</td><td>456</td><td>Low</td><td>High</td></tr>
+<tr><td>Bulwark Carbine</td><td>46</td><td>580</td><td>445</td><td>High</td><td>High</td></tr>
+<tr><td>Whisper Rifle</td><td>35</td><td>650</td><td>379</td><td>Very low</td><td>Low</td></tr>
+<tr><td>Ravager</td><td>42</td><td>780</td><td>546</td><td>Very high</td><td>Very high</td></tr>
+</table>
+<p style="margin-top:10px"><strong>Formula I used:</strong> Damage per second equals damage per bullet times rounds per minute, divided by 60.</p>
+<p><strong>My view:</strong> A stronger weapon should be harder to control and louder. The Ravager hits hardest but draws zombies from far away, while the Whisper Rifle is quiet and forgiving. No single weapon should win in every situation.</p>
+</div>
+</section>
+
+<section id="retention">
+<h2>5. How the Game Keeps Players Coming Back</h2>
+<div class="card">
+<ul>
+<li><strong>Every day:</strong> three short contracts and a login reward give a small reason to open the game.</li>
+<li><strong>Every week:</strong> a rotating map condition, such as night outbreak or heavy fog, keeps matches fresh.</li>
+<li><strong>Every season:</strong> a new district of the city, a new zombie type, a new Survivor Pass and a rank reset give a feeling of a fresh start.</li>
+<li><strong>With friends:</strong> squad roles, shared banners and gifts make friends depend on each other.</li>
+</ul>
+</div>
+</section>
+
+<section id="ideas">
+<h2>6. What I Would Improve</h2>
+<div class="card">
+<p>These are three ideas I would test after launch. For each one I explain the problem, my idea, and how I would check that it works.</p>
+<h3>Idea 1: "Fresh Blood Academy" – looking after new players</h3>
+<p><strong>The problem:</strong> New players often lose in the first two minutes, feel helpless, and leave before the third day.</p>
+<p><strong>My idea:</strong> For their first 10 matches, new players are placed with other new players, and computer controlled survivors fill empty spots. After a defeat, a "Ghost Guide" replay shows how an experienced player would have played the same drop point. Every minute survived earns a Rookie Badge, and enough badges unlock a free starter skin.</p>
+<p><strong>How I would measure it:</strong> Player return rate on day 1, day 3 and day 7, average survival time in the first 10 matches, and tutorial completion rate.</p>
+<p><strong>What could go wrong:</strong> The computer controlled survivors might feel fake, so I would test with 10 percent of new players first.</p>
+<h3>Idea 2: "Open Crate Promise" – a crate system players can trust</h3>
+<p><strong>The problem:</strong> Pure random crates frustrate people and can attract attention from lawmakers.</p>
+<p><strong>My idea:</strong> A visible progress bar fills with every crate. When it is full, the player picks one rare item from a small shelf. Duplicates become Blueprint Shards that also fill the bar.</p>
+<p><strong>How I would measure it:</strong> The share of players who pay, crates opened per paying player, complaints and refund requests, and revenue per player.</p>
+<p><strong>What could go wrong:</strong> Revenue might drop at first, so I would tune the bar length with real data.</p>
+<h3>Idea 3: "Shared Rescue Missions" – a reason to play together</h3>
+<p><strong>The problem:</strong> Solo players tend to leave sooner than players who have friends in the game.</p>
+<p><strong>My idea:</strong> Weekly team missions such as "Revive 3 teammates" or "Escape using a vehicle". The whole squad shares one reward track and a banner shown in the lobby.</p>
+<p><strong>How I would measure it:</strong> The share of matches played in a squad, friend invitations per player, and the return rate in week 4.</p>
+<p><strong>What could go wrong:</strong> Solo players could feel left out, so every mission would also have a solo version.</p>
+</div>
+</section>
+
+<section id="gdd">
+<h2>7. Mini Game Design Document: "Horde Rush" Mode</h2>
+<div class="card">
+<p><strong>The idea:</strong> A fast, 7 minute mode for 24 players in squads of two, built for people with a very short break.</p>
+<p><strong>Who it is for:</strong> Students and commuters who want a full match but cannot spare 15 minutes.</p>
+<p><strong>Core loop:</strong> Land, grab a weapon from the center, fight while the zombie horde closes in twice as fast, and escape.</p>
+<h3>Key features</h3>
+<ul>
+<li>A small map with 24 players and 3 outbreak phases.</li>
+<li>Everyone starts with a pistol and light armor, so nobody is empty handed.</li>
+<li>One revive for each squad before phase 2, to soften early losses.</li>
+<li>Small rewards for eliminations, assists and survival time.</li>
+</ul>
+<h3>How I would know it works</h3>
+<ul>
+<li>More sessions per player per day.</li>
+<li>More than 85 percent of matches finished.</li>
+<li>A good return rate on day 7 among players who try the mode.</li>
+</ul>
+<h3>Risks</h3>
+<p>A new mode could split the player base and make waiting times longer. I would launch it as a limited time event first and watch the numbers.</p>
+</div>
+</section>
+
+<section id="sheet">
+<h2>8. Balance Spreadsheet</h2>
+<div class="card">
+<p>Here I looked at time to kill against a target with 100 health, assuming every shot hits the body.</p>
+<table>
+<tr><th>Weapon</th><th>Damage per bullet</th><th>Rounds per minute</th><th>Shots to kill</th><th>Time to kill (seconds)</th><th>Recoil</th><th>Skill needed</th></tr>
+<tr><td>Viper Rifle</td><td>38</td><td>720</td><td>3</td><td>0.17</td><td>Low</td><td>Low</td></tr>
+<tr><td>Bulwark Carbine</td><td>46</td><td>580</td><td>3</td><td>0.21</td><td>High</td><td>Medium</td></tr>
+<tr><td>Whisper Rifle</td><td>35</td><td>650</td><td>3</td><td>0.18</td><td>Very low</td><td>Low</td></tr>
+<tr><td>Ravager</td><td>42</td><td>780</td><td>3</td><td>0.15</td><td>Very high</td><td>High</td></tr>
+</table>
+<p style="margin-top:10px"><strong>Formula:</strong> Time to kill equals shots to kill minus 1, times 60, divided by rounds per minute.</p>
+<h3>What I found</h3>
+<ul>
+<li>All four weapons need 3 shots, so the time to kill gaps are small. That makes recoil and noise the real balance levers.</li>
+<li>The Ravager kills fastest but is the hardest to control and the loudest, which is a fair deal for skilled players.</li>
+<li>In the first test, I would raise the Bulwark Carbine fire rate a little so its heavy recoil gets a better payoff.</li>
+</ul>
+</div>
+</section>
+
+<footer>Phung Tuan Khanh · Game Case Study · Undead Dawn: Last Survivors is an original concept created for this portfolio.</footer>
+</body>
+</html>
